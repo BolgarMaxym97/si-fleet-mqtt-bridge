@@ -80,11 +80,3 @@ split is the #1 Kafka-in-Docker gotcha — it's set up correctly in the compose.
    (`acks="all"` alone still gives durable writes).
 3. One shared MQTT client publishes all emulated vehicles — fine for dozens/low
    hundreds. For thousands, shard across multiple clients/processes.
-
-## Stretch exercises (the senior signals)
-- Make the bridge fall behind (sleep in the produce path, crank `EMU_RATE_HZ`)
-  and watch `bridge_queue_depth` climb. Discuss backpressure vs drop.
-- Send malformed payloads and confirm they land in `vehicle.pings.dlq`.
-- Run two bridge replicas with an MQTT5 **shared subscription** and show the load
-  splits without duplicate consumption.
-- Add a retry-with-backoff + DLQ-after-N-failures policy to `produce_loop`.
