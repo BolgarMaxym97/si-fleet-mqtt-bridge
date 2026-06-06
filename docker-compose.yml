@@ -29,6 +29,7 @@ services:
       interval: 10s
       timeout: 10s
       retries: 10
+    networks: [default, shared]   # shared: reachable as kafka:9092 by si-fleet-telemetry
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
@@ -86,6 +87,7 @@ services:
       - prometheus-data:/prometheus
     depends_on:
       - bridge
+    networks: [default, shared]   # shared: scrape si-fleet-telemetry at app:8000
     restart: unless-stopped
 
   grafana:
@@ -107,3 +109,11 @@ services:
 volumes:
   prometheus-data:
   grafana-data:
+
+networks:
+  default: {}
+  # Cross-stack network shared with si-fleet-telemetry. Created idempotently by
+  # `make up`; kafka + prometheus join it so the other stack can reach them.
+  shared:
+    name: fleet-shared
+    external: true

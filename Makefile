@@ -1,6 +1,7 @@
 .PHONY: up down logs topics consume consume-dlq dql metrics dev-sync dev-bridge dev-emulator test
 
 up:                 ## Build + start infra and both services
+	docker network create fleet-shared 2>/dev/null || true
 	docker compose up --build -d
 
 down:

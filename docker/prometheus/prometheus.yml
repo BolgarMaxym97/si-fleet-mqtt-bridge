@@ -6,3 +6,10 @@ scrape_configs:
   - job_name: fleet-bridge
     static_configs:
       - targets: ["bridge:9100"]
+
+  # si-fleet-telemetry app (same docker network); /metrics aggregates the
+  # consumer + API process counters via the shared Redis registry.
+  - job_name: fleet-telemetry
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:8000"]
